@@ -1,0 +1,296 @@
+/* ========================================================
+   style.css — Random Quote Generator
+   A modern, responsive design with gradient background,
+   glassmorphism card, and smooth animations.
+   ======================================================== */
+
+/* ---------- CSS Custom Properties (Variables) ---------- */
+:root {
+  --clr-bg-start: #0f0c29;
+  --clr-bg-mid: #302b63;
+  --clr-bg-end: #24243e;
+
+  --clr-card-bg: rgba(255, 255, 255, 0.08);
+  --clr-card-border: rgba(255, 255, 255, 0.18);
+
+  --clr-text-primary: #ffffff;
+  --clr-text-secondary: rgba(255, 255, 255, 0.65);
+
+  --clr-accent: #a78bfa;        /* purple accent */
+  --clr-accent-glow: rgba(167, 139, 250, 0.45);
+
+  --clr-btn-primary-bg: linear-gradient(135deg, #7c3aed, #a78bfa);
+  --clr-btn-icon-bg: rgba(255, 255, 255, 0.1);
+  --clr-btn-icon-hover: rgba(255, 255, 255, 0.2);
+
+  --clr-toast-bg: rgba(22, 163, 74, 0.9);
+
+  --radius-card: 24px;
+  --radius-btn: 50px;
+
+  --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.4);
+  --shadow-btn: 0 4px 20px var(--clr-accent-glow);
+
+  --transition-fast: 0.25s ease;
+  --transition-med: 0.45s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--clr-bg-start),
+    var(--clr-bg-mid),
+    var(--clr-bg-end)
+  );
+  font-family: "Outfit", sans-serif;
+  color: var(--clr-text-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- Animated Background Blobs ---------- */
+/* Soft glowing circles that drift slowly in the background */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;  /* don't capture mouse events */
+  animation: floatBlob 12s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  top: -120px;
+  left: -100px;
+  animation-duration: 10s;
+}
+
+.blob-2 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #6366f1, transparent 70%);
+  bottom: -80px;
+  right: -60px;
+  animation-duration: 14s;
+  animation-delay: -3s;
+}
+
+.blob-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, #ec4899, transparent 70%);
+  top: 50%;
+  right: 10%;
+  animation-duration: 16s;
+  animation-delay: -6s;
+}
+
+@keyframes floatBlob {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(30px, -20px) scale(1.08); }
+  100% { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* ---------- Main Container ---------- */
+.container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 680px;
+  padding: 1.5rem;
+}
+
+/* ---------- Quote Card (Glassmorphism) ---------- */
+.card {
+  background: var(--clr-card-bg);
+  border: 1px solid var(--clr-card-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-card);
+  padding: 3rem 3rem 2.5rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition-med);
+}
+
+/* Subtle top glow line on the card */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--clr-accent), transparent);
+  border-radius: 50%;
+}
+
+/* ---------- Decorative Quote Icon ---------- */
+.quote-icon {
+  font-size: 3.5rem;
+  color: var(--clr-accent);
+  opacity: 0.5;
+  margin-bottom: 1.2rem;
+  line-height: 1;
+}
+
+/* ---------- Quote Text ---------- */
+.quote-text {
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--clr-text-primary);
+  min-height: 5rem;          /* prevents layout shift during short quotes */
+  margin-bottom: 1.5rem;
+
+  /* Fade animation — toggled by JS */
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--transition-med),
+    transform var(--transition-med);
+}
+
+/* State added by JS when refreshing a quote */
+.quote-text.fade-out,
+.quote-author.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* ---------- Author ---------- */
+.quote-author {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--transition-med),
+    transform var(--transition-med);
+}
+
+/* ---------- Button Group ---------- */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---------- Base Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Icon buttons (Copy / Tweet) */
+.btn-icon {
+  background: var(--clr-btn-icon-bg);
+  color: var(--clr-text-primary);
+  border: 1px solid var(--clr-card-border);
+}
+
+.btn-icon:hover {
+  background: var(--clr-btn-icon-hover);
+  transform: translateY(-2px);
+}
+
+/* Primary CTA button */
+.btn-primary {
+  background: var(--clr-btn-primary-bg);
+  color: #fff;
+  margin-left: auto;          /* push to the right */
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 6px 30px var(--clr-accent-glow);
+  transform: translateY(-2px);
+}
+
+/* ---------- Toast Notification ---------- */
+.toast {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--clr-toast-bg);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-btn);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Responsive Adjustments ---------- */
+@media (max-width: 520px) {
+  .card {
+    padding: 2rem 1.75rem 2rem;
+  }
+
+  .quote-text {
+    font-size: 1.15rem;
+  }
+
+  .btn-primary {
+    margin-left: 0;           /* stack buttons on very small screens */
+    width: 100%;
+    justify-content: center;
+  }
+}

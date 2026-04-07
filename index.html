@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A beautiful Random Quote Generator with smooth animations, copy, and tweet features." />
+    <title>Random Quote Generator</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- Animated background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- Main container -->
+    <main class="container" role="main">
+
+      <!-- Quote Card -->
+      <div class="card" id="quoteCard">
+
+        <!-- Large decorative quote mark -->
+        <div class="quote-icon" aria-hidden="true">
+          <i class="fa-solid fa-quote-left"></i>
+        </div>
+
+        <!-- Quote text -->
+        <blockquote id="quoteText" class="quote-text">
+          Click the button below to discover an inspiring quote!
+        </blockquote>
+
+        <!-- Author name -->
+        <p id="quoteAuthor" class="quote-author">— &nbsp;</p>
+
+        <!-- Action buttons row -->
+        <div class="btn-group">
+
+          <!-- Copy to clipboard -->
+          <button
+            class="btn btn-icon"
+            id="copyBtn"
+            title="Copy quote"
+            aria-label="Copy quote to clipboard"
+          >
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy</span>
+          </button>
+
+          <!-- Tweet the quote -->
+          <a
+            class="btn btn-icon"
+            id="tweetBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Tweet this quote"
+            aria-label="Share quote on Twitter"
+          >
+            <i class="fa-brands fa-x-twitter"></i>
+            <span>Tweet</span>
+          </a>
+
+          <!-- Generate new quote (primary CTA) -->
+          <button
+            class="btn btn-primary"
+            id="generateBtn"
+            aria-label="Generate a new random quote"
+          >
+            <i class="fa-solid fa-shuffle"></i>
+            <span>New Quote</span>
+          </button>
+
+        </div>
+
+        <!-- Toast notification for copy feedback -->
+        <div class="toast" id="toast" role="status" aria-live="polite">
+          <i class="fa-solid fa-circle-check"></i> Copied to clipboard!
+        </div>
+
+      </div><!-- /.card -->
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
